@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+dist/
+build/
+*.egg-info/
+.DS_Store
+eval/last_report.json
+eval/*.resolved.jsonl
+eval/ragas_ready.jsonl
+.coverage
+htmlcov/

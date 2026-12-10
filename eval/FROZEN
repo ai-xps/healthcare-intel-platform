@@ -1,0 +1,7 @@
+{
+  "git_commit": "local-dev",
+  "hashes": {
+    "eval/dev.jsonl": "367c000d08d8cc47858c4a66f04dc6401f89d2934740e996d36d37b8d0fac037",
+    "eval/heldout.jsonl": "ba32386a57c064b06507bb78b583227b3267e989548bb96764c4b5ce13e2cfe8"
+  }
+}

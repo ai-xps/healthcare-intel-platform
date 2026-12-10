@@ -1,0 +1,14 @@
+# Redacted sample console span attributes from a local demo run.
+# Question text and passage text are intentionally absent.
+
+span.name=hip.retrieve
+attributes:
+  corpus=healthcare_guidance
+  retrieve_ms=0.09
+
+span.name=hip.generate
+attributes:
+  request_id=00000000-0000-0000-0000-000000000001
+  generator=extractive
+  passage_ids=northmere-hand-hygiene:1:when-gel-is-not-enough:0
+  generate_ms=0.01

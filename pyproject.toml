@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthcare-intel-platform"
+version = "0.1.0"
+description = "Teaching RAG service for synthetic healthcare guidance and enterprise policy documents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "ai-xps" }]
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.10.4",
+  "pydantic-settings==2.7.0",
+  "pyyaml==6.0.2",
+  "rank-bm25==0.2.2",
+  "httpx==0.28.1",
+  "qdrant-client==1.12.1",
+  "opentelemetry-api==1.29.0",
+  "opentelemetry-sdk==1.29.0",
+  "python-multipart==0.0.20",
+]
+
+[project.optional-dependencies]
+embeddings = [
+  "sentence-transformers==3.3.1",
+]
+dev = [
+  "pytest==8.3.4",
+  "ruff==0.8.4",
+  "httpx==0.28.1",
+]
+
+[project.scripts]
+hip-ingest = "hip.cli:ingest_main"
+hip-eval = "hip.cli:eval_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

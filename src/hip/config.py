@@ -1,0 +1,39 @@
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="HIP_", env_file=".env", extra="ignore")
+
+    data_dir: Path = ROOT / "data" / "synthetic"
+    models_lock_path: Path = ROOT / "models.lock.json"
+    embedder: str = "hash"  # hash | bge
+    rerank: bool = False
+    llm_base_url: str | None = None
+    llm_api_key: str | None = None
+    llm_model: str = "gpt-4o-mini"
+    log_content: bool = False
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_collection: str = "hip_passages"
+    price_per_million_prompt_tokens: float | None = None
+    price_per_million_completion_tokens: float | None = None
+    abstain_min_score: float = 0.01
+    abstain_min_overlap: float = 0.05
+    chunk_target_words: int = 160
+    chunk_overlap_words: int = 40
+    rrf_k: int = 60
+    candidate_depth: int = 20
+    default_top_k: int = 5
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

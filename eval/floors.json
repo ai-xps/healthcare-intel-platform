@@ -1,0 +1,12 @@
+{
+  "abstain_min_score": 0.005,
+  "abstain_min_overlap": 0.05,
+  "chosen_on": "dev",
+  "harm_weight": 2.0,
+  "dev_utility_counts": {
+    "correct_answer": 11,
+    "over_refusal": 1,
+    "harmful_answer": 0,
+    "correct_refusal": 4
+  }
+}
