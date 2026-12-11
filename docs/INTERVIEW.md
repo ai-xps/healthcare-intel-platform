@@ -4,8 +4,9 @@ Each answer ends with evidence status.
 
 ## RAG versus fine-tuning
 
-RAG looks up passages when the corpus changes; fine-tuning changes model weights. This repo swaps writers and re-ingests documents. No training run exists.  
-**specified, not built** for fine-tuning. **shown in this repo**: ingest + retrieve + extractive writer.
+RAG looks up passages when the corpus changes; fine-tuning changes model weights. This repo swaps writers and re-ingests documents. No training run exists here.  
+**shown in this repo**: ingest + retrieve + extractive writer.  
+**built in sibling**: `../finetune_model_lab` — policy LoRA/QLoRA (behaviour, not facts); see that repo’s `docs/INTERVIEW.md` and `docs/benchmarks/baseline_vs_tuned.md`.
 
 ## Hybrid search
 
@@ -50,4 +51,4 @@ Threat model, demo gate, filter-before-fusion, redacting traces, secret scan in 
 ## Observability
 
 Spans `hip.retrieve` / `hip.generate` with allow-listed attributes. Langfuse collector later.  
-**shown in this repo**: `src/hip/tracing/otel.py`. GraphRAG and Bayesian network: **specified, not built**.
+**shown in this repo**: `src/hip/tracing/otel.py`. Claim paths are on `retrieve`. The evidence posterior is opt-in on `ask` and is not a clinical score.
