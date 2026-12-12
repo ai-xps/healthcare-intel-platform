@@ -17,6 +17,7 @@ _ALLOWED = {
     "generate_ms",
     "abstain_reason",
     "generator",
+    "graph_path_count",
 }
 
 _configured = False
@@ -49,6 +50,14 @@ def span(name: str, attributes: dict | None = None) -> Iterator:
             elif isinstance(value, list):
                 current.set_attribute(key, ",".join(map(str, value)))
         yield current
+
+
+def set_span_attribute(current, key: str, value: str | int | float | bool) -> None:
+    """Record one allow-listed attribute. Keys outside the list are dropped."""
+    if current is None or key not in _ALLOWED:
+        return
+    if isinstance(value, str | int | float | bool):
+        current.set_attribute(key, value)
 
 
 def assert_no_question_in_attributes(attributes: dict, question: str) -> None:

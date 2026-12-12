@@ -48,6 +48,8 @@ Enterprise passages never enter the ranked lists. Honest outcome: abstain.
 | Service | `src/hip/service.py` |
 | API | `src/hip/api.py` |
 | Extractive writer | `src/hip/generate/extractive.py` |
+| Governed claim + human stop | `src/hip/govern/` |
+| Read-only MCP tool | `src/hip/govern/tool.py`, `src/hip/govern/mcp.py` |
 
 ### Trade-offs
 
@@ -55,6 +57,7 @@ Enterprise passages never enter the ranked lists. Honest outcome: abstain.
 - RRF kept in our code for this release so the lesson is visible; Qdrant hybrid can replace it later behind the same ports.
 - Reranker only sees top 20 fused hits; default off in CI.
 - Corpus filter is a request field until login exists.
+- Governed claims sit beside `/ask` (ADR 0012). Plain state machine, not LangGraph. Traces are local JSONL and are not durable across AWS task replacement.
 
 ### Interview anchor
 

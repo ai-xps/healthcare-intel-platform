@@ -52,11 +52,62 @@ class SafetyFlags(BaseModel):
     policy_gate: Literal["demo_control_not_a_safety_case"] = "demo_control_not_a_safety_case"
 
 
+class GraphPath(BaseModel):
+    """Ids for one hand-verified claim. Fictional provenance, not a probability."""
+
+    start_concept_id: str
+    passage_id: str
+    document_id: str
+    section_slug: str
+    claim_ids: list[str]
+    related_concept_ids: list[str]
+    hops: int = Field(ge=1, le=2)
+    validation_status: Literal["hand_verified"] = "hand_verified"
+    qualifiers_modelled: Literal[False] = False
+    source_passage_id: str
+
+
+class QualifierHit(BaseModel):
+    kind: Literal["negation", "temporality", "severity", "certainty", "laterality"]
+    value: str
+
+
+class TerminologyStep(BaseModel):
+    relationship_type: str
+    destination_id: str
+    relationship_group: int = 0
+    characteristic_type: str = "stated"
+    source_passage_id: str
+    validation_status: str = "hand_verified"
+    release_id: str = ""
+
+
+class TerminologyPath(BaseModel):
+    """Synthetic terminology walk with qualifiers. Does not change fusion or the quote."""
+
+    start_concept_id: str
+    steps: list[TerminologyStep] = Field(default_factory=list)
+    qualifiers: list[QualifierHit] = Field(default_factory=list)
+    mapping_state: str = "accepted"
+    release_id: str
+    source_passage_id: str
+    passage_id: str
+    document_id: str
+    section_slug: str
+    audit_rule_id: str = "rule:terminology-path-v1"
+    qualifiers_modelled: Literal[True] = True
+    validation_status: Literal["hand_verified", "inferred_teaching"] = "hand_verified"
+
+
 class RetrievalDebug(BaseModel):
     lexical_ids: list[str] = Field(default_factory=list)
     vector_ids: list[str] = Field(default_factory=list)
     fused_ids: list[str] = Field(default_factory=list)
+    graph_ids: list[str] = Field(default_factory=list)
     reranked_ids: list[str] | None = None
+    graph_paths: list[GraphPath] = Field(default_factory=list)
+    terminology_paths: list[TerminologyPath] = Field(default_factory=list)
+    terminology_ids: list[str] = Field(default_factory=list)
 
 
 class TimingMs(BaseModel):
@@ -74,10 +125,34 @@ class GeneratorInfo(BaseModel):
     usage: str | None = None
 
 
+class EvidenceSupportResult(BaseModel):
+    variable: str = "EvidenceSupport"
+    posterior: dict[str, float] = Field(default_factory=dict)
+    mode: str | None = None
+    evidence: dict[str, str] = Field(default_factory=dict)
+    engine: str | None = None
+    assumptions: list[str] = Field(default_factory=list)
+
+
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     corpus: CorpusName = "all"
     top_k: int = Field(default=5, ge=1, le=20)
+    include_graph: bool = Field(
+        default=True,
+        description=(
+            "Return hand-verified claim paths beside text retrieval. "
+            "Does not change the answer or the fusion score."
+        ),
+    )
+    include_bayesian: bool = Field(
+        default=False,
+        description=(
+            "Attach a teaching EvidenceSupport posterior beside the answer. "
+            "Does not change the outcome, the quote, or the fusion score. "
+            "Not a clinical recommendation."
+        ),
+    )
 
 
 class AskResponse(BaseModel):
@@ -91,6 +166,7 @@ class AskResponse(BaseModel):
     timing_ms: TimingMs
     generator: GeneratorInfo
     score: float | None = None
+    evidence_support: EvidenceSupportResult | None = None
     extras: dict[str, Any] = Field(default_factory=dict)
 
 

@@ -33,7 +33,8 @@ A happy-path test is never marked measured.
 | Evaluation protocol | `src/hip/evaluate/runner.py` | `python scripts/run_eval.py` |
 | API | `tests/test_api.py` | `pytest tests/test_api.py` |
 | Tracing redaction | `tests/test_tracing.py` | `pytest tests/test_tracing.py` |
-| Graph / BN | `docs/design/` | read only — specified, not built |
+| Graph / BN | `tests/test_graph_paths.py`, `tests/test_bayesian_network.py` | claim paths on retrieve; posterior only when requested |
+| Terminology projection | `tests/test_terminology_paths.py` + [clinical-term-kg](https://github.com/ai-xps/clinical-term-kg) | ACS paths beside claims; `python scripts/run_terminology_compare.py` |
 
 ## Suggested order
 

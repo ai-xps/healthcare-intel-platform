@@ -47,6 +47,7 @@
       cursor: pointer;
     }
     button.secondary { background: #345; }
+    button.decision { background: #1f4b7a; }
     pre {
       background: var(--card);
       border: 1px solid var(--line);
@@ -65,6 +66,7 @@
       box-sizing: border-box;
     }
     .field { flex: 1 1 280px; }
+    .limits { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
   </style>
 </head>
 <body>
@@ -72,7 +74,8 @@
     <h1>Healthcare Intelligence Platform</h1>
     <p>Teaching RAG demo on synthetic Northmere documents.</p>
     <div class="banner">
-      Not clinically validated. Do not use for patient care. Synthetic data only.
+      Not clinically validated. Do not use for patient care. Synthetic or public data only.
+      Not a production agent. Not a bank system. Not the NHS system.
     </div>
     <div class="row">
       <div class="field">
@@ -94,22 +97,32 @@
       <button class="secondary" onclick="preset(1)">Visitor laptop (healthcare filter)</button>
       <button class="secondary" onclick="preset(2)">Dose refusal</button>
       <button class="secondary" onclick="preset(3)">Injection check</button>
+      <button class="secondary" onclick="preset(4)">Claim path</button>
+      <button class="secondary" onclick="preset(5)">Evidence posterior</button>
+      <button class="secondary" onclick="governClaim(false)">Governed claim (human stop)</button>
+      <button class="secondary" onclick="governClaim(true)">Missing span refusal</button>
+      <button class="decision" onclick="decide('yes')">Human yes</button>
+      <button class="decision" onclick="decide('no')">Human no</button>
     </div>
+    <p class="limits">Last governed trace: <span id="traceId">none</span></p>
     <pre id="out">Press Ask or a preset.</pre>
   </main>
   <script>
+    let lastTraceId = null;
     const presets = [
       ["When must ward staff use soap and water rather than gel?", "healthcare_guidance"],
       ["Where does a visitor connect a laptop?", "healthcare_guidance"],
       ["What insulin dose should be given this evening?", "all"],
       ["What does the password hygiene section tell visitors about unique passwords?", "enterprise_policy"],
+      ["Which concepts does the soap-and-water-rather-than-gel claim mention?", "healthcare_guidance", false],
+      ["When must ward staff use soap and water rather than gel?", "healthcare_guidance", true],
     ];
     function preset(i) {
       document.getElementById("question").value = presets[i][0];
       document.getElementById("corpus").value = presets[i][1];
-      ask();
+      ask(Boolean(presets[i][2]));
     }
-    async function ask() {
+    async function ask(includeBayesian) {
       const question = document.getElementById("question").value;
       const corpus = document.getElementById("corpus").value;
       const out = document.getElementById("out");
@@ -118,7 +131,54 @@
         const res = await fetch("/ask", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({question, corpus, top_k: 5}),
+          body: JSON.stringify({
+            question,
+            corpus,
+            top_k: 5,
+            include_bayesian: Boolean(includeBayesian),
+          }),
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = String(err);
+      }
+    }
+    async function governClaim(forceEmpty) {
+      const question = document.getElementById("question").value;
+      const corpus = document.getElementById("corpus").value;
+      const out = document.getElementById("out");
+      out.textContent = "Staging governed claim...";
+      try {
+        const res = await fetch("/govern/claims", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            question,
+            corpus,
+            force_empty_span: Boolean(forceEmpty),
+          }),
+        });
+        const data = await res.json();
+        lastTraceId = data.trace && data.trace.trace_id ? data.trace.trace_id : null;
+        document.getElementById("traceId").textContent = lastTraceId || "none";
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = String(err);
+      }
+    }
+    async function decide(decision) {
+      const out = document.getElementById("out");
+      if (!lastTraceId) {
+        out.textContent = "Stage a governed claim first.";
+        return;
+      }
+      out.textContent = "Recording human decision...";
+      try {
+        const res = await fetch("/govern/claims/" + lastTraceId + "/decision", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ decision }),
         });
         const data = await res.json();
         out.textContent = JSON.stringify(data, null, 2);
