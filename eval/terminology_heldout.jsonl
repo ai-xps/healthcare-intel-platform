@@ -1,0 +1,8 @@
+{"id":"thold-01","surface":"PATH-ACS-NSTEMI","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0003","expected_qualifiers":[],"expected_passage_section":"acs-overview","competency":"CQ06"}
+{"id":"thold-02","surface":"PATH-CHEST-PAIN","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0010","expected_qualifiers":[],"expected_passage_section":"chest-pain-qualifiers","competency":"CQ06"}
+{"id":"thold-03","surface":"without chest pain","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0010","expected_qualifiers":[{"kind":"negation","value":"absent"}],"expected_passage_section":"chest-pain-qualifiers","competency":"CQ05"}
+{"id":"thold-04","surface":"PATH-ACS-UA","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0004","expected_qualifiers":[],"expected_passage_section":"acs-overview","competency":"CQ06"}
+{"id":"thold-05","surface":"suspected STEMI","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0002","expected_qualifiers":[{"kind":"certainty","value":"suspected"}],"expected_passage_section":"stemi-definition","competency":"CQ01"}
+{"id":"thold-06","surface":"diaphoresis","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0013","expected_qualifiers":[],"expected_passage_section":null,"competency":"CQ01"}
+{"id":"thold-07","surface":"troponin","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0021","expected_qualifiers":[],"expected_passage_section":null,"competency":"CQ01"}
+{"id":"thold-08","surface":"electrocardiogram","release_id":"synthetic-acs-2026.12.1","expected_concept_id":"CTKG-ACS-0020","expected_qualifiers":[],"expected_passage_section":null,"competency":"CQ01"}

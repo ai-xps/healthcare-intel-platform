@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clinical-term-kg.local/schemas/hip_projection.schema.json",
+  "title": "HIP terminology projection",
+  "type": "object",
+  "required": ["schema_version", "release", "concepts", "relationships", "mappings", "safety"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "release": {
+      "type": "object",
+      "required": ["release_id", "version", "effective_time", "licence", "module_id", "ontology_version_iri"],
+      "additionalProperties": false,
+      "properties": {
+        "release_id": { "type": "string" },
+        "version": { "type": "string" },
+        "effective_time": { "type": "string" },
+        "licence": { "type": "string", "const": "CC0-1.0" },
+        "module_id": { "type": "string", "const": "ctkg-module-acs" },
+        "ontology_version_iri": { "type": "string" },
+        "fhir_code_system": { "type": "string" }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept_id", "key", "preferred_label", "synonyms", "active", "definition_status", "iri", "local_code"],
+        "additionalProperties": false,
+        "properties": {
+          "concept_id": { "type": "string" },
+          "key": { "type": "string" },
+          "preferred_label": { "type": "string" },
+          "synonyms": { "type": "array", "items": { "type": "string" } },
+          "active": { "type": "boolean" },
+          "definition_status": { "type": "string", "enum": ["primitive", "sufficiently_defined"] },
+          "iri": { "type": "string" },
+          "local_code": { "type": "string", "pattern": "^CTKG-ACS-[0-9]{4}$" },
+          "vocabulary": { "type": "string", "const": "synthetic-acs" },
+          "vocabulary_version": { "type": "string" },
+          "terminology_code": { "type": "string" }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relationship_id", "source_id", "type", "destination_id", "relationship_group", "characteristic_type", "active", "source_passage_id", "validation_status"],
+        "additionalProperties": false,
+        "properties": {
+          "relationship_id": { "type": "string" },
+          "source_id": { "type": "string" },
+          "type": { "type": "string" },
+          "destination_id": { "type": "string" },
+          "relationship_group": { "type": "integer", "minimum": 0 },
+          "characteristic_type": { "type": "string", "enum": ["stated", "inferred"] },
+          "active": { "type": "boolean" },
+          "source_passage_id": { "type": "string", "minLength": 1 },
+          "validation_status": { "type": "string", "enum": ["hand_verified", "inferred_teaching"] }
+        }
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["mapping_id", "pathway_code", "concept_id", "state", "reviewer_confidence", "active"],
+        "additionalProperties": false,
+        "properties": {
+          "mapping_id": { "type": "string" },
+          "pathway_code": { "type": "string" },
+          "concept_id": { "type": "string" },
+          "state": { "type": "string", "enum": ["draft", "in_review", "accepted", "rejected", "superseded"] },
+          "reviewer_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "active": { "type": "boolean" }
+        }
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["association_id", "referenced_component_id", "target_component_id", "association_type", "active"],
+        "properties": {
+          "association_id": { "type": "string" },
+          "referenced_component_id": { "type": "string" },
+          "target_component_id": { "type": "string" },
+          "association_type": { "type": "string" },
+          "active": { "type": "boolean" }
+        }
+      }
+    },
+    "inferred_isa": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_key", "destination_key"],
+        "properties": {
+          "source_key": { "type": "string" },
+          "destination_key": { "type": "string" }
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": ["clinical_use", "validation"],
+      "properties": {
+        "clinical_use": { "type": "boolean", "const": false },
+        "validation": { "type": "string", "const": "not_clinically_validated" }
+      }
+    }
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.0.0",
+  "release": {
+    "release_id": "synthetic-acs-2026.12.1",
+    "version": "2026.12.1",
+    "effective_time": "20261218",
+    "licence": "CC0-1.0",
+    "module_id": "ctkg-module-acs",
+    "ontology_version_iri": "https://clinical-term-kg.local/ontology/synthetic-acs/2026.12.1",
+    "fhir_code_system": "https://clinical-term-kg.local/fhir/CodeSystem/synthetic-acs"
+  },
+  "concepts": [
+    {
+      "concept_id": "concept:acute-coronary-syndrome",
+      "key": "acute-coronary-syndrome",
+      "preferred_label": "Acute coronary syndrome",
+      "synonyms": [
+        "Acute coronary syndrome",
+        "ACS"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/acute-coronary-syndrome",
+      "local_code": "CTKG-ACS-0001",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0001"
+    },
+    {
+      "concept_id": "concept:stemi",
+      "key": "stemi",
+      "preferred_label": "ST elevation myocardial infarction",
+      "synonyms": [
+        "ST elevation myocardial infarction",
+        "STEMI"
+      ],
+      "active": true,
+      "definition_status": "sufficiently_defined",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/stemi",
+      "local_code": "CTKG-ACS-0002",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0002"
+    },
+    {
+      "concept_id": "concept:nstemi",
+      "key": "nstemi",
+      "preferred_label": "Non-ST elevation myocardial infarction",
+      "synonyms": [
+        "Non-ST elevation myocardial infarction",
+        "NSTEMI"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/nstemi",
+      "local_code": "CTKG-ACS-0003",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0003"
+    },
+    {
+      "concept_id": "concept:unstable-angina",
+      "key": "unstable-angina",
+      "preferred_label": "Unstable angina",
+      "synonyms": [
+        "Unstable angina"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/unstable-angina",
+      "local_code": "CTKG-ACS-0004",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0004"
+    },
+    {
+      "concept_id": "concept:myocardial-infarction",
+      "key": "myocardial-infarction",
+      "preferred_label": "Myocardial infarction",
+      "synonyms": [
+        "Myocardial infarction",
+        "Heart attack"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/myocardial-infarction",
+      "local_code": "CTKG-ACS-0005",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0005"
+    },
+    {
+      "concept_id": "concept:chest-pain",
+      "key": "chest-pain",
+      "preferred_label": "Chest pain",
+      "synonyms": [
+        "Chest pain",
+        "Thoracic pain",
+        "chest discomfort"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/chest-pain",
+      "local_code": "CTKG-ACS-0010",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0010"
+    },
+    {
+      "concept_id": "concept:radiation-to-arm",
+      "key": "radiation-to-arm",
+      "preferred_label": "Radiation of pain to arm",
+      "synonyms": [
+        "Radiation of pain to arm"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/radiation-to-arm",
+      "local_code": "CTKG-ACS-0011",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0011"
+    },
+    {
+      "concept_id": "concept:dyspnoea",
+      "key": "dyspnoea",
+      "preferred_label": "Dyspnoea",
+      "synonyms": [
+        "Dyspnoea",
+        "Shortness of breath"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/dyspnoea",
+      "local_code": "CTKG-ACS-0012",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0012"
+    },
+    {
+      "concept_id": "concept:diaphoresis",
+      "key": "diaphoresis",
+      "preferred_label": "Diaphoresis",
+      "synonyms": [
+        "Diaphoresis",
+        "Sweating"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/diaphoresis",
+      "local_code": "CTKG-ACS-0013",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0013"
+    },
+    {
+      "concept_id": "concept:electrocardiogram",
+      "key": "electrocardiogram",
+      "preferred_label": "Electrocardiogram",
+      "synonyms": [
+        "Electrocardiogram",
+        "ECG"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/electrocardiogram",
+      "local_code": "CTKG-ACS-0020",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0020"
+    },
+    {
+      "concept_id": "concept:troponin",
+      "key": "troponin",
+      "preferred_label": "Troponin",
+      "synonyms": [
+        "Troponin"
+      ],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/troponin",
+      "local_code": "CTKG-ACS-0021",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0021"
+    },
+    {
+      "concept_id": "concept:acs-duplicate",
+      "key": "acs-duplicate",
+      "preferred_label": "acs-duplicate",
+      "synonyms": [],
+      "active": false,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/acs-duplicate",
+      "local_code": "CTKG-ACS-0030",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0030"
+    },
+    {
+      "concept_id": "concept:negation-absent",
+      "key": "negation-absent",
+      "preferred_label": "negation-absent",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/negation-absent",
+      "local_code": "CTKG-ACS-0100",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0100"
+    },
+    {
+      "concept_id": "concept:negation-present",
+      "key": "negation-present",
+      "preferred_label": "negation-present",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/negation-present",
+      "local_code": "CTKG-ACS-0101",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0101"
+    },
+    {
+      "concept_id": "concept:severity-mild",
+      "key": "severity-mild",
+      "preferred_label": "severity-mild",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/severity-mild",
+      "local_code": "CTKG-ACS-0110",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0110"
+    },
+    {
+      "concept_id": "concept:severity-moderate",
+      "key": "severity-moderate",
+      "preferred_label": "severity-moderate",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/severity-moderate",
+      "local_code": "CTKG-ACS-0111",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0111"
+    },
+    {
+      "concept_id": "concept:severity-severe",
+      "key": "severity-severe",
+      "preferred_label": "severity-severe",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/severity-severe",
+      "local_code": "CTKG-ACS-0112",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0112"
+    },
+    {
+      "concept_id": "concept:laterality-left",
+      "key": "laterality-left",
+      "preferred_label": "laterality-left",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/laterality-left",
+      "local_code": "CTKG-ACS-0120",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0120"
+    },
+    {
+      "concept_id": "concept:laterality-right",
+      "key": "laterality-right",
+      "preferred_label": "laterality-right",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/laterality-right",
+      "local_code": "CTKG-ACS-0121",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0121"
+    },
+    {
+      "concept_id": "concept:laterality-bilateral",
+      "key": "laterality-bilateral",
+      "preferred_label": "laterality-bilateral",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/laterality-bilateral",
+      "local_code": "CTKG-ACS-0122",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0122"
+    },
+    {
+      "concept_id": "concept:temporality-current",
+      "key": "temporality-current",
+      "preferred_label": "temporality-current",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/temporality-current",
+      "local_code": "CTKG-ACS-0130",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0130"
+    },
+    {
+      "concept_id": "concept:temporality-historical",
+      "key": "temporality-historical",
+      "preferred_label": "temporality-historical",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/temporality-historical",
+      "local_code": "CTKG-ACS-0131",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0131"
+    },
+    {
+      "concept_id": "concept:certainty-confirmed",
+      "key": "certainty-confirmed",
+      "preferred_label": "certainty-confirmed",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/certainty-confirmed",
+      "local_code": "CTKG-ACS-0140",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0140"
+    },
+    {
+      "concept_id": "concept:certainty-suspected",
+      "key": "certainty-suspected",
+      "preferred_label": "certainty-suspected",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/certainty-suspected",
+      "local_code": "CTKG-ACS-0141",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0141"
+    },
+    {
+      "concept_id": "concept:heart-structure",
+      "key": "heart-structure",
+      "preferred_label": "heart-structure",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/heart-structure",
+      "local_code": "CTKG-ACS-0200",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0200"
+    },
+    {
+      "concept_id": "concept:myocardium",
+      "key": "myocardium",
+      "preferred_label": "myocardium",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/myocardium",
+      "local_code": "CTKG-ACS-0201",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0201"
+    },
+    {
+      "concept_id": "concept:infarction-morphology",
+      "key": "infarction-morphology",
+      "preferred_label": "infarction-morphology",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/infarction-morphology",
+      "local_code": "CTKG-ACS-0210",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0210"
+    },
+    {
+      "concept_id": "concept:st-elevation",
+      "key": "st-elevation",
+      "preferred_label": "st-elevation",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/st-elevation",
+      "local_code": "CTKG-ACS-0211",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0211"
+    },
+    {
+      "concept_id": "concept:course-acute",
+      "key": "course-acute",
+      "preferred_label": "course-acute",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/course-acute",
+      "local_code": "CTKG-ACS-0220",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0220"
+    },
+    {
+      "concept_id": "concept:attr-is-a",
+      "key": "attr-is-a",
+      "preferred_label": "attr-is-a",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/attr-is-a",
+      "local_code": "CTKG-ACS-0300",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0300"
+    },
+    {
+      "concept_id": "concept:attr-finding-site",
+      "key": "attr-finding-site",
+      "preferred_label": "attr-finding-site",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/attr-finding-site",
+      "local_code": "CTKG-ACS-0301",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0301"
+    },
+    {
+      "concept_id": "concept:attr-associated-morphology",
+      "key": "attr-associated-morphology",
+      "preferred_label": "attr-associated-morphology",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/attr-associated-morphology",
+      "local_code": "CTKG-ACS-0302",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0302"
+    },
+    {
+      "concept_id": "concept:attr-clinical-course",
+      "key": "attr-clinical-course",
+      "preferred_label": "attr-clinical-course",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/attr-clinical-course",
+      "local_code": "CTKG-ACS-0303",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0303"
+    },
+    {
+      "concept_id": "concept:attr-has-severity",
+      "key": "attr-has-severity",
+      "preferred_label": "attr-has-severity",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/attr-has-severity",
+      "local_code": "CTKG-ACS-0304",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0304"
+    },
+    {
+      "concept_id": "concept:attr-has-laterality",
+      "key": "attr-has-laterality",
+      "preferred_label": "attr-has-laterality",
+      "synonyms": [],
+      "active": true,
+      "definition_status": "primitive",
+      "iri": "https://clinical-term-kg.local/id/synthetic-acs/attr-has-laterality",
+      "local_code": "CTKG-ACS-0305",
+      "vocabulary": "synthetic-acs",
+      "vocabulary_version": "2026.12.1",
+      "terminology_code": "CTKG-ACS-0305"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-0001",
+      "source_id": "CTKG-ACS-0005",
+      "type": "IS_A",
+      "destination_id": "CTKG-ACS-0001",
+      "relationship_group": 0,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#acs-overview",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0002",
+      "source_id": "CTKG-ACS-0003",
+      "type": "IS_A",
+      "destination_id": "CTKG-ACS-0005",
+      "relationship_group": 0,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#acs-overview",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0003",
+      "source_id": "CTKG-ACS-0004",
+      "type": "IS_A",
+      "destination_id": "CTKG-ACS-0001",
+      "relationship_group": 0,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#acs-overview",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0004",
+      "source_id": "CTKG-ACS-0030",
+      "type": "IS_A",
+      "destination_id": "CTKG-ACS-0001",
+      "relationship_group": 0,
+      "characteristic_type": "stated",
+      "active": false,
+      "source_passage_id": "passage:northmere-acs-chest-pain#acs-overview",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0005",
+      "source_id": "CTKG-ACS-0201",
+      "type": "IS_A",
+      "destination_id": "CTKG-ACS-0200",
+      "relationship_group": 0,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#acs-overview",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0100",
+      "source_id": "CTKG-ACS-0002",
+      "type": "ASSOCIATED_MORPHOLOGY",
+      "destination_id": "CTKG-ACS-0210",
+      "relationship_group": 1,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#stemi-definition",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0101",
+      "source_id": "CTKG-ACS-0002",
+      "type": "ASSOCIATED_MORPHOLOGY",
+      "destination_id": "CTKG-ACS-0211",
+      "relationship_group": 1,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#stemi-definition",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0102",
+      "source_id": "CTKG-ACS-0002",
+      "type": "FINDING_SITE",
+      "destination_id": "CTKG-ACS-0201",
+      "relationship_group": 1,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#stemi-definition",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0103",
+      "source_id": "CTKG-ACS-0002",
+      "type": "CLINICAL_COURSE",
+      "destination_id": "CTKG-ACS-0220",
+      "relationship_group": 1,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#stemi-definition",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0200",
+      "source_id": "CTKG-ACS-0010",
+      "type": "HAS_SEVERITY",
+      "destination_id": "CTKG-ACS-0112",
+      "relationship_group": 1,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#chest-pain-qualifiers",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "REL-0201",
+      "source_id": "CTKG-ACS-0010",
+      "type": "HAS_LATERALITY",
+      "destination_id": "CTKG-ACS-0120",
+      "relationship_group": 1,
+      "characteristic_type": "stated",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#chest-pain-qualifiers",
+      "validation_status": "hand_verified"
+    },
+    {
+      "relationship_id": "INF-ISA-CTKG-ACS-0002-CTKG-ACS-0005",
+      "source_id": "CTKG-ACS-0002",
+      "type": "IS_A",
+      "destination_id": "CTKG-ACS-0005",
+      "relationship_group": 0,
+      "characteristic_type": "inferred",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#stemi-definition",
+      "validation_status": "inferred_teaching"
+    },
+    {
+      "relationship_id": "INF-ISA-CTKG-ACS-0002-CTKG-ACS-0001",
+      "source_id": "CTKG-ACS-0002",
+      "type": "IS_A",
+      "destination_id": "CTKG-ACS-0001",
+      "relationship_group": 0,
+      "characteristic_type": "inferred",
+      "active": true,
+      "source_passage_id": "passage:northmere-acs-chest-pain#stemi-definition",
+      "validation_status": "inferred_teaching"
+    }
+  ],
+  "mappings": [
+    {
+      "mapping_id": "MAP-0001",
+      "pathway_code": "PATH-ACS-STEMI",
+      "concept_id": "CTKG-ACS-0002",
+      "state": "accepted",
+      "reviewer_confidence": 0.95,
+      "active": true
+    },
+    {
+      "mapping_id": "MAP-0002",
+      "pathway_code": "PATH-ACS-NSTEMI",
+      "concept_id": "CTKG-ACS-0003",
+      "state": "accepted",
+      "reviewer_confidence": 0.9,
+      "active": true
+    },
+    {
+      "mapping_id": "MAP-0003",
+      "pathway_code": "PATH-ACS-UA",
+      "concept_id": "CTKG-ACS-0004",
+      "state": "accepted",
+      "reviewer_confidence": 0.88,
+      "active": true
+    },
+    {
+      "mapping_id": "MAP-0004",
+      "pathway_code": "PATH-CHEST-PAIN",
+      "concept_id": "CTKG-ACS-0010",
+      "state": "accepted",
+      "reviewer_confidence": 0.92,
+      "active": true
+    },
+    {
+      "mapping_id": "MAP-0005",
+      "pathway_code": "PATH-ACS-DUP",
+      "concept_id": "CTKG-ACS-0030",
+      "state": "superseded",
+      "reviewer_confidence": 0.7,
+      "active": false
+    },
+    {
+      "mapping_id": "MAP-0006",
+      "pathway_code": "PATH-ACS-OLD",
+      "concept_id": "CTKG-ACS-0001",
+      "state": "draft",
+      "reviewer_confidence": 0.4,
+      "active": true
+    },
+    {
+      "mapping_id": "MAP-0007",
+      "pathway_code": "PATH-MI-GENERIC",
+      "concept_id": "CTKG-ACS-0005",
+      "state": "rejected",
+      "reviewer_confidence": 0.6,
+      "active": true
+    },
+    {
+      "mapping_id": "MAP-0008",
+      "pathway_code": "PATH-ACS-DUP",
+      "concept_id": "CTKG-ACS-0001",
+      "state": "accepted",
+      "reviewer_confidence": 0.91,
+      "active": true
+    }
+  ],
+  "associations": [
+    {
+      "association_id": "ASSOC-0001",
+      "referenced_component_id": "CTKG-ACS-0030",
+      "target_component_id": "CTKG-ACS-0001",
+      "association_type": "REPLACED_BY",
+      "active": true
+    }
+  ],
+  "inferred_isa": [
+    {
+      "source_key": "stemi",
+      "destination_key": "myocardial-infarction"
+    },
+    {
+      "source_key": "stemi",
+      "destination_key": "acute-coronary-syndrome"
+    }
+  ],
+  "safety": {
+    "clinical_use": false,
+    "validation": "not_clinically_validated"
+  }
+}
