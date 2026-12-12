@@ -6,7 +6,7 @@ Each answer ends with evidence status.
 
 RAG looks up passages when the corpus changes; fine-tuning changes model weights. This repo swaps writers and re-ingests documents. No training run exists here.  
 **shown in this repo**: ingest + retrieve + extractive writer.  
-**built in sibling**: `../finetune_model_lab` — policy LoRA/QLoRA (behaviour, not facts); see that repo’s `docs/INTERVIEW.md` and `docs/benchmarks/baseline_vs_tuned.md`.
+**built in sibling**: [finetune-model-lab](https://github.com/ai-xps/finetune-model-lab) — policy LoRA/QLoRA (behaviour, not facts); see that repo’s `docs/INTERVIEW.md` and `docs/benchmarks/baseline_vs_tuned.md`.
 
 ## Hybrid search
 
