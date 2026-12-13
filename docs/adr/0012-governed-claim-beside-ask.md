@@ -19,7 +19,8 @@ Accepted.
 ## Consequences
 
 - Traces live under `HIP_TRACE_DIR` (default `var/traces/`). They do not survive an AWS task replacement. No database and no S3 bucket in this segment.
-- Nothing is approved unless a human posts `yes`. Missing or mismatched spans become `refused_no_span` and are stored.
+- Nothing is approved unless a human posts `yes`. Missing or mismatched spans become `refused_no_span` and are stored. Two non-nested citation quotes, or an empty extract, become `refused_evidence`. A trace starts as `started` and only the allowed next states are accepted. A crash before the first save leaves no trace and no approval.
+- Retrieval uses the configured timeout and at most three attempts. A timed-out attempt is not joined. A later attempt may still reach `awaiting_human`. The trace is not approved on the way.
 - `POST /mcp` accepts only `initialize`, `tools/list`, and `tools/call` for `read_claim_trace`. Other tool names are denied and logged.
 - Domain-transfer venture records wait until this workflow and the one AWS deploy are finished.
 - Fine-tuning, a second model server, Kubernetes, GCP, and CRM or market-data connections stay out of scope.
