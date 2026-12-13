@@ -15,8 +15,8 @@ Numbers below are **measured** (freeze hash present) and **defensible** (losses 
 
 | Split | n | concept recall | qualifier exact | negation | p50 ms | p95 ms |
 | --- | --- | --- | --- | --- | --- | --- |
-| dev | 10 | 1.0 | 1.0 | 1.0 | 0.045 | 0.065 |
-| held-out | 8 | 1.0 | 1.0 | 1.0 | 0.035 | 0.064 |
+| dev | 10 | 1.0 | 1.0 | 1.0 | 0.047 | 0.065 |
+| held-out | 8 | 1.0 | 1.0 | 1.0 | 0.034 | 0.057 |
 
 ## Retrieval ablations (held-out surfaces as questions)
 

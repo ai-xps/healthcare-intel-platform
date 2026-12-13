@@ -15,7 +15,7 @@ Gold means the labelled source span resolved to a passage id. `graph` is yes whe
 | dev-03 | 1 | yes | no | yes | no |
 | dev-04 | 1 | yes | no | yes | no |
 | dev-05 | 1 | yes | yes | yes | no |
-| dev-06 | 1 | yes | no | yes | no |
+| dev-06 | 1 | yes | no | no | no |
 | dev-07 | 2 | yes | yes | yes | no |
 | dev-08 | 1 | yes | no | yes | no |
 | dev-09 | 1 | yes | no | yes | no |
@@ -40,6 +40,8 @@ Gold means the labelled source span resolved to a passage id. `graph` is yes whe
 Labelled questions with a gold span: 18.
 Graph passage present when fused top-5 missed it: 0.
 Graph tied or behind the fused list, or the gold span is not a claim passage: 18.
+
+Lexical top-5 contains the gold span while fused top-5 does not: dev-06. That row is the locked-cupboard span. It stays lexical rank 1 and falls to fused rank 6 because the synthetic ACS passage changes the vector list. The graph walk does not fire on that question wording, so the side module does not repair the miss. Floors are not refit to hide it.
 
 A tie or a loss is an acceptable result. The claim passages are a subset of the same short documents BM25 already searches. This note does not hide text from the lexical index.
 

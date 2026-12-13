@@ -197,7 +197,13 @@ def merge_terminology_projection(
                 "certainty-"
             ):
                 continue
-            if key in {"course-acute", "infarction-morphology", "st-elevation", "heart-structure", "myocardium"}:
+            if key in {
+                "course-acute",
+                "infarction-morphology",
+                "st-elevation",
+                "heart-structure",
+                "myocardium",
+            }:
                 continue
             store.add_edge(
                 default_passage_id,

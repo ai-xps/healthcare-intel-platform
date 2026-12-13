@@ -36,6 +36,23 @@ RELATIONAL = [
 ]
 
 
+def _lexical_fused_note(misses: list[str]) -> str:
+    """Say when lexical kept a gold span that fused top-5 dropped.
+
+    The note is part of the recorded comparison. It does not retune floors.
+    """
+    listed = ", ".join(misses) if misses else "none"
+    note = f"Lexical top-5 contains the gold span while fused top-5 does not: {listed}."
+    if misses == ["dev-06"]:
+        note += (
+            " That row is the locked-cupboard span. It stays lexical rank 1 and falls to "
+            "fused rank 6 because the synthetic ACS passage changes the vector list. "
+            "The graph walk does not fire on that question wording, so the side module does "
+            "not repair the miss. Floors are not refit to hide it."
+        )
+    return note
+
+
 def _hit(passage_ids: list[str], gold: list[str], k: int = 5) -> str:
     if not gold:
         return "no gold span"
@@ -71,6 +88,7 @@ def main() -> None:
     graph_ahead = 0
     graph_tie_or_behind = 0
     comparable = 0
+    lexical_outside_fused: list[str] = []
     for row in rows:
         gold = row.get("relevant_passage_ids") or []
         corpus = row.get("request_corpus", row.get("expected_corpus", "all"))
@@ -84,6 +102,8 @@ def main() -> None:
         )
         if gold:
             comparable += 1
+            if lexical == "yes" and fused == "no":
+                lexical_outside_fused.append(str(row["id"]))
             if graph == "yes" and fused == "no":
                 graph_ahead += 1
             else:
@@ -96,6 +116,8 @@ def main() -> None:
             f"Graph passage present when fused top-5 missed it: {graph_ahead}.",
             "Graph tied or behind the fused list, or the gold span is not a claim passage: "
             f"{graph_tie_or_behind}.",
+            "",
+            _lexical_fused_note(lexical_outside_fused),
             "",
             "A tie or a loss is an acceptable result. The claim passages are a subset of the "
             "same short documents BM25 already searches. "
