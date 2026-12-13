@@ -1,0 +1,8 @@
+{
+  "dev_hash": "a0aac8046e6b8a23786184f6e0eeb7bc95bbafff7c17546720d8c5d3b66b4b69",
+  "heldout_hash": "d99cecf3d5762f241bbe24b6db09a375d8e96d7d9fdfd4d6a32b2871449ab633",
+  "ontology_version_iri": "https://clinical-term-kg.local/ontology/synthetic-acs/2026.12.1",
+  "projection_hash": "a88afd6928851bf058b9db8d5a0f7f6c0e11941309e9804ecca147a4410fea95",
+  "release_id": "synthetic-acs-2026.12.1",
+  "schema_version": "1.0.0"
+}

@@ -32,6 +32,18 @@ class Settings(BaseSettings):
     default_top_k: int = 5
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    enable_graph: bool = True
+    enable_bayesian: bool = True
+    neo4j_uri: str | None = None
+    neo4j_user: str = "neo4j"
+    neo4j_password: str | None = None
+    otlp_endpoint: str | None = None
+    api_key: str | None = None
+    # Governed claim workflow. Traces are local teaching files, not durable cloud storage.
+    trace_dir: Path = ROOT / "var" / "traces"
+    govern_timeout_seconds: float = 5.0
+    govern_max_retries: int = 1
+
 
 
 @lru_cache

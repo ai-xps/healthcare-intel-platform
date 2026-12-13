@@ -35,8 +35,11 @@ def test_corpus_filter_before_fusion_excludes_visitor_laptop():
         corpus="healthcare_guidance",
         top_k=5,
     )
-    all_ids = debug.lexical_ids + debug.vector_ids + debug.fused_ids
+    all_ids = debug.lexical_ids + debug.vector_ids + debug.fused_ids + debug.graph_ids
     assert all(not pid.startswith("northmere-visitor-laptop") for pid in all_ids)
+    assert all(
+        not path.passage_id.startswith("northmere-visitor-laptop") for path in debug.graph_paths
+    )
     assert all(not h.passage.document_id.startswith("northmere-visitor-laptop") for h in hits)
 
 

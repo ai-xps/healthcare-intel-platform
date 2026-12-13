@@ -1,4 +1,6 @@
-# Graph schema (design only — not implemented)
+# Graph schema
+
+The in-memory store is seeded at ingest and read by `retrieve`. `export_to_neo4j` runs only when `HIP_NEO4J_URI` and `HIP_NEO4J_PASSWORD` are both set. `ask` does not read Neo4j. Default Compose does not start it.
 
 Entry ticket: the held-out retrieval table and the abstention table exist in `docs/benchmarks/baseline.md`.
 
@@ -23,14 +25,18 @@ Represent concepts, claims, and provenance explicitly so a later GraphRAG step c
 - `MENTIONS`: Passage → Concept or Entity
 - `SUPPORTED_BY`: Claim → Passage
 - `DERIVED_FROM`: extracted element → Passage
-- `SAME_AS`: Concept → Concept (mapping provenance required)
+- `SAME_AS`: not in the seed. A false hand-hygiene to soap-and-water edge was removed. A true identity link needs a real passage and a real synonym pair.
 - `HAS_QUALIFIER`: Claim → Qualifier
 
 No `CAUSES` edge in this design. Causal language needs a separate justification.
 
+## Synthetic ACS projection
+
+`seed_graph` calls `merge_terminology_projection` after the Northmere seed. Concepts use vocabulary `synthetic-acs`. Accepted mappings are `Mapping` nodes. Leaf findings/observables without typed edges cite the ACS overview passage. Retrieval returns `terminology_paths` beside claim paths; fusion is unchanged (ADR 0011).
+
 ## Store choice (later)
 
-One property graph: Neo4j Community in Docker. RDF/OWL remain an interoperability learning strand, not a second production store.
+One property graph: Neo4j Community in Docker. RDF/OWL remain an interoperability learning strand, not a second production store. [clinical-term-kg](https://github.com/ai-xps/clinical-term-kg) holds the RDF/OWL release. A local checkout still uses the directory name `clinical_term_KG`.
 
 ## Provenance rule
 

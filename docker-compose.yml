@@ -16,8 +16,22 @@ services:
       HIP_QDRANT_URL: http://qdrant:6333
       HIP_RERANK: "0"
       HIP_LOG_CONTENT: "0"
+      # Empty unless the operator exports them. Ask still reads the memory graph.
+      HIP_NEO4J_URI: ${HIP_NEO4J_URI:-}
+      HIP_NEO4J_USER: ${HIP_NEO4J_USER:-neo4j}
+      HIP_NEO4J_PASSWORD: ${HIP_NEO4J_PASSWORD:-}
     depends_on:
       - qdrant
+
+  neo4j:
+    image: neo4j:5.26-community
+    profiles: ["graph"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      # Local teaching password. Do not reuse it anywhere else.
+      NEO4J_AUTH: neo4j/teaching-only
 
 volumes:
   qdrant_data:
