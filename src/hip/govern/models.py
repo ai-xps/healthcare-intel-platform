@@ -14,7 +14,9 @@ from pydantic import BaseModel, Field
 from hip.models import SafetyFlags
 
 ClaimState = Literal[
+    "started",
     "refused_no_span",
+    "refused_evidence",
     "awaiting_human",
     "approved",
     "rejected",

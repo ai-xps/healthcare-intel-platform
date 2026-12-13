@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     otlp_endpoint: str | None = None
     api_key: str | None = None
     # Governed claim workflow. Traces are local teaching files, not durable cloud storage.
+    # govern_max_retries is extra attempts after the first. The workflow caps the
+    # total at three so a bad setting cannot turn a timeout into an open-ended wait.
     trace_dir: Path = ROOT / "var" / "traces"
     govern_timeout_seconds: float = 5.0
     govern_max_retries: int = 1

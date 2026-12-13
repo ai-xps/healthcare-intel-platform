@@ -29,7 +29,10 @@ The HTTP request enters the API. Retrieved passages are **data**, not instructio
 | Secret leakage in repo | `.env.example` empty; CI pattern scan | Incomplete scanner |
 | Question text in logs/traces | Redacting defaults; allow-listed span attrs | `HIP_LOG_CONTENT=1` opts in |
 | Approve a claim with no source span | Exact substring check; refusal stored as `refused_no_span` | Teaching knobs (`force_*`) exist only for tests and demo |
-| Autonomous approval | Human `yes`/`no` required from `awaiting_human` | Operator can still click yes on a bad claim |
+| Pick one quote when two citations disagree | Non-nested quotes are stored as `refused_evidence` and not staged | A single citation can still hide a contradiction inside one passage |
+| Skip the human stop with an instruction in the question | The span check and the human stop still run; the attempt is not approved | A human can still approve a weak claim |
+| Autonomous approval | Human `yes`/`no` required from `awaiting_human`; other states refuse the decision and keep the stored state | Operator can still click yes on a bad claim |
+| Call `/govern/claims` without the shared key | `verify_api_key` returns 401 when `HIP_API_KEY` is set, before a trace is written | Unset key leaves the local demo open on purpose |
 | Write through the MCP tool | Only `read_claim_trace` is allowed; other names denied and logged | Not a full MCP security review |
 | Secret in the repository | `.env` gitignored; deploy injects `HIP_API_KEY` from Secrets Manager | Operator must set the secret outside git |
 
