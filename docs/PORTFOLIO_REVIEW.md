@@ -16,7 +16,7 @@ Healthcare Intelligence Platform is an independently built Python/FastAPI retrie
 ## What is implemented
 
 - Heading-aware document ingestion and chunking with stable passage identifiers.
-- Hybrid BM25 and vector retrieval, combined with reciprocal-rank fusion (`k=60)); optional reranking is available behind a component boundary.
+- Hybrid BM25 and vector retrieval, combined with reciprocal-rank fusion (`k=60`); optional reranking is available behind a component boundary.
 - Corpus filtering before fusion, evidence-support thresholds and explicit abstention reasons.
 - Extractive answers by default, with passage-level citation metadata: passage ID, document ID, version, section and quoted text.
 - A deliberate clinical-demo gate, non-clinical response flags and an injection canary. These are teaching controls, not a clinical safety case or complete prompt-injection defence.
