@@ -8,6 +8,8 @@ Data is public or synthetic only. This is **not** a production agent, **not** a 
 
 Full system guide: [docs/SYSTEM.md](docs/SYSTEM.md).
 
+**Reviewing this project?** Start with the [10-minute portfolio review](docs/PORTFOLIO_REVIEW.md) for the architecture, reproducible setup, demo, benchmark snapshot, limitations and next engineering steps.
+
 Public target: `https://github.com/ai-xps/healthcare-intel-platform`
 
 ## What it does
