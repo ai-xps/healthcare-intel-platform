@@ -17,6 +17,7 @@ Text RAG in this release is the permanent baseline. Later stages must beat it on
 | One read-only MCP-shaped tool | `read_claim_trace` on `POST /mcp` | schema + log; not a tool platform |
 | One AWS App Runner deploy | runbook in `docs/deploy/aws-once.md` | health check, secret outside repo, latency, cost, rollback |
 | Fine-tuning / second cloud / tool platform | separate or parked | fine-tuning lives in [finetune-model-lab](https://github.com/ai-xps/finetune-model-lab); GCP and certificates wait |
+| Classical ML lifecycle | specification only, outside this repo | [predictivemodelling-mlops](https://github.com/ai-xps/predictivemodelling-mlops), not started |
 
 ## Will not enter this repo
 
