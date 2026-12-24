@@ -13,7 +13,7 @@ from hip.govern.mcp import handle_mcp
 from hip.govern.models import ClaimDecision, GovernClaimRequest, GovernClaimResponse, TraceRecord
 from hip.govern.store import TraceStore
 from hip.govern.workflow import GovernWorkflow
-from hip.models import AskRequest, AskResponse
+from hip.models import AskRequest, AskResponse, RetrieveRequest, RetrieveResponse
 from hip.service import RagService
 from hip.tracing.otel import configure_tracing
 
@@ -134,6 +134,14 @@ def create_app() -> FastAPI:
         # verify_api_key is a no-op when HIP_API_KEY is unset, so the local
         # demo stays open. A set key is a shared secret, not a corpus login.
         return get_service().ask(request)
+
+    @app.post("/retrieve", response_model=RetrieveResponse)
+    def retrieve(
+        request: RetrieveRequest,
+        _: None = Depends(verify_api_key),
+    ) -> RetrieveResponse:
+        """Return citations only. The extractive writer is not called."""
+        return get_service().retrieve_citations(request)
 
     @app.post("/govern/claims", response_model=GovernClaimResponse)
     def govern_start(

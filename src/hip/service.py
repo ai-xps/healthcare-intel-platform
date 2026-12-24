@@ -25,6 +25,8 @@ from hip.models import (
     GraphPath,
     Passage,
     RetrievalDebug,
+    RetrieveRequest,
+    RetrieveResponse,
     SafetyFlags,
     ScoredPassage,
     TerminologyPath,
@@ -211,6 +213,54 @@ class RagService:
         )
         elapsed = (time.perf_counter() - started) * 1000
         return final, debug, elapsed
+
+    def retrieve_citations(self, request: RetrieveRequest) -> RetrieveResponse:
+        """Return retrieved passages as citations. Do not generate or abstain on weak overlap.
+
+        `/ask` still applies extractive abstention floors. Downstream reviewers need the
+        passages themselves, including when the meta-review wording would not support an answer.
+        The clinical demo gate still fails closed and returns no citations.
+        """
+
+        request_id = str(uuid.uuid4())
+        allowed, _gate_reason = clinical_demo_gate(request.question)
+        if not allowed:
+            return RetrieveResponse(
+                request_id=request_id,
+                outcome="abstained",
+                abstain_reason="clinical_boundary",
+                citations=[],
+                safety=SafetyFlags(),
+                retrieval=RetrievalDebug(),
+                timing_ms=TimingMs(retrieve=0.0, generate=0.0, total=0.0),
+            )
+
+        hits, debug, retrieve_ms = self.retrieve(
+            request.question,
+            corpus=request.corpus,
+            top_k=request.top_k,
+            include_graph=request.include_graph,
+        )
+        citations = [
+            Citation(
+                passage_id=hit.passage.passage_id,
+                document_id=hit.passage.document_id,
+                version=hit.passage.version,
+                section=hit.passage.section,
+                quote=hit.passage.text[:280],
+            )
+            for hit in hits
+        ]
+        outcome: str = "retrieved" if citations else "empty"
+        return RetrieveResponse(
+            request_id=request_id,
+            outcome=outcome,  # type: ignore[arg-type]
+            abstain_reason=None if citations else "empty",
+            citations=citations,
+            safety=SafetyFlags(),
+            retrieval=debug,
+            timing_ms=TimingMs(retrieve=retrieve_ms, generate=0.0, total=retrieve_ms),
+        )
 
     def ask(self, request: AskRequest) -> AskResponse:
         request_id = str(uuid.uuid4())

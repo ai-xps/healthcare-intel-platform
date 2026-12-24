@@ -4,7 +4,7 @@ This repository is a teaching retrieval-augmented generation (RAG) service. It a
 
 RAG here means: split documents into passages, search those passages, then write an answer that is allowed to use only what search returned. The default writer quotes a passage. It does not invent a dose, a diagnosis, or a policy that is not in the retrieved text.
 
-This guide describes the code on HEAD. `src/hip/service.py` calls `graph_assisted_retrieve` from `retrieve` when `HIP_ENABLE_GRAPH` and `include_graph` are both true. It calls the teaching evidence network only when `include_bayesian` and `HIP_ENABLE_BAYESIAN` are both true. `POST /ask` depends on `verify_api_key`. `ingest` exports to Neo4j only when a URI and password are set, and it builds a DocumentReference catalogue that `ask` does not return. ADR 0007 deferred the graph and the Bayesian network so text RAG could be measured first. ADR 0009 puts the claim walk beside that text path. ADR 0010 links the side modules without letting them change the text decision.
+This guide describes the code on HEAD. `src/hip/service.py` calls `graph_assisted_retrieve` from `retrieve` when `HIP_ENABLE_GRAPH` and `include_graph` are both true. It calls the teaching evidence network only when `include_bayesian` and `HIP_ENABLE_BAYESIAN` are both true. `POST /ask` and `POST /retrieve` depend on `verify_api_key`. `/retrieve` returns citations only and never calls the writer. `ingest` exports to Neo4j only when a URI and password are set, and it builds a DocumentReference catalogue that `ask` does not return. ADR 0007 deferred the graph and the Bayesian network so text RAG could be measured first. ADR 0009 puts the claim walk beside that text path. ADR 0010 links the side modules without letting them change the text decision.
 
 **Assumption:** you can read variables, functions, `if`, and `for`. Python syntax that this repo uses is taught below from real lines. **Limitation:** hash embeddings (the test and CI default) do not measure meaning the way a BGE model does. Scores from reciprocal rank fusion are not probabilities. The clinical demo gate is a keyword list, not a safety case.
 
@@ -136,7 +136,7 @@ AbstainReason = Literal["clinical_boundary", "weak_support", "corpus_miss", "emp
 
 `Field` bounds on the request:
 
-```137:155:src/hip/models.py
+```167:185:src/hip/models.py
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     corpus: CorpusName = "all"
@@ -491,7 +491,7 @@ Floors in `eval/floors.json` were chosen on `eval/dev.jsonl`: score `0.005`, ove
 
 Citations:
 
-```326:343:src/hip/service.py
+```376:393:src/hip/service.py
         retrieved_ids = {h.passage.passage_id for h in hits}
         if any(cid not in retrieved_ids for cid in cite_ids):
             raise ValueError("Writer cited a passage that was not retrieved")
@@ -577,7 +577,7 @@ A second walk, `terminology_assisted_retrieve`, loads the synthetic ACS projecti
 
 ADR 0007 still records why text RAG was measured first. ADR 0009 records this claim walk. ADR 0010 records the optional Neo4j export. `ingest` calls `export_to_neo4j` only when `HIP_NEO4J_URI` and `HIP_NEO4J_PASSWORD` are both set. `ask` still reads the in-memory graph. Default `docker compose up` does not start Neo4j. `docker compose --profile graph up` starts it and still does not point the API at it unless those two variables are set.
 
-```184:192:src/hip/service.py
+```186:194:src/hip/service.py
             if include_graph and self.settings.enable_graph:
                 passages_by_id = {passage.passage_id: passage for passage in self.passages}
                 _, graph_paths = graph_assisted_retrieve(
@@ -627,7 +627,7 @@ Design note: [design/bayesian_network.md](design/bayesian_network.md). ADR 0007 
 
 ## API surface and response contract
 
-**Plain.** `create_app` builds a FastAPI app. `POST /ask` validates JSON into `AskRequest` and returns `AskResponse`. `GET /health` returns `clinical_use: false` and 503 when the synthetic corpus files are missing. `GET /` serves `demo/index.html` when that file exists. Governed claim routes and one read-only MCP tool sit beside `/ask`; they do not change the text answer path.
+**Plain.** `create_app` builds a FastAPI app. `POST /ask` validates JSON into `AskRequest` and returns `AskResponse`. `POST /retrieve` validates JSON into `RetrieveRequest` and returns citations without calling the writer. `GET /health` returns `clinical_use: false` and 503 when the synthetic corpus files are missing. `GET /` serves `demo/index.html` when that file exists. Governed claim routes and one read-only MCP tool sit beside `/ask`; they do not change the text answer path.
 
 **Structure.** Routes are nested inside `create_app` in `api.py`. `get_service` is cached. The app module calls `create_app()` once at import, which is what `uvicorn hip.api:app` loads.
 
@@ -653,6 +653,16 @@ def get_service() -> RagService:
         # verify_api_key is a no-op when HIP_API_KEY is unset, so the local
         # demo stays open. A set key is a shared secret, not a corpus login.
         return get_service().ask(request)
+```
+
+```138:144:src/hip/api.py
+    @app.post("/retrieve", response_model=RetrieveResponse)
+    def retrieve(
+        request: RetrieveRequest,
+        _: None = Depends(verify_api_key),
+    ) -> RetrieveResponse:
+        """Return citations only. The extractive writer is not called."""
+        return get_service().retrieve_citations(request)
 ```
 
 **Reading this snippet**

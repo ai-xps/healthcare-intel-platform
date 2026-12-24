@@ -19,9 +19,10 @@ Public target: `https://github.com/ai-xps/healthcare-intel-platform`
 5. Answers with an extractive quote by default, or an OpenAI-compatible writer if configured.
 6. Abstains on clinical demo-gate hits and weak support.
 7. Returns citations and explicit non-clinical safety flags on every response.
-8. Stages one governed claim beside `/ask`: require a source span, stop for a human yes/no, and store the trace. A claim with no source span is refused and that refusal is stored.
-9. Exposes one read-only tool (`read_claim_trace`) with a typed schema and a log. MCP familiarity only — not a tool platform.
-10. Can be deployed once on AWS App Runner. Local JSONL traces do not survive a task replacement. See [docs/deploy/aws-once.md](docs/deploy/aws-once.md).
+8. Exposes `POST /retrieve` for citation-only consumers. That route does not generate an answer and does not apply the `/ask` weak-support floors.
+9. Stages one governed claim beside `/ask`: require a source span, stop for a human yes/no, and store the trace. A claim with no source span is refused and that refusal is stored.
+10. Exposes one read-only tool (`read_claim_trace`) with a typed schema and a log. MCP familiarity only — not a tool platform.
+11. Can be deployed once on AWS App Runner. Local JSONL traces do not survive a task replacement. See [docs/deploy/aws-once.md](docs/deploy/aws-once.md).
 
 ## Quick start
 
