@@ -1,5 +1,8 @@
 # Healthcare Intelligence Platform
 
+
+Portfolio context: see the [AI-XPS Portfolio Capability Map](https://github.com/ai-xps/ai-engineering-bridge/blob/main/PORTFOLIO_CAPABILITY_MAP.md) for this repository's role, related engineering capabilities, reviewer evidence and current claim boundaries.
+
 Teaching RAG service for **synthetic** healthcare guidance and ordinary enterprise policy documents.
 
 **Not clinically validated. Do not use for patient care.** See [SAFETY.md](SAFETY.md).
