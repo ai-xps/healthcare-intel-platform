@@ -134,6 +134,36 @@ class EvidenceSupportResult(BaseModel):
     assumptions: list[str] = Field(default_factory=list)
 
 
+class RetrieveRequest(BaseModel):
+    """Retrieve-only request. No generated answer is produced on this path."""
+
+    question: str = Field(min_length=1, max_length=500)
+    corpus: CorpusName = "all"
+    top_k: int = Field(default=5, ge=1, le=20)
+    include_graph: bool = Field(
+        default=True,
+        description=(
+            "Return hand-verified claim paths beside text retrieval. "
+            "Does not change fusion or invent citations."
+        ),
+    )
+
+
+class RetrieveResponse(BaseModel):
+    """Citation payload for downstream systems. The writer is never called."""
+
+    request_id: str
+    outcome: Literal["retrieved", "empty", "abstained"]
+    abstain_reason: AbstainReason | None = None
+    citations: list[Citation] = Field(default_factory=list)
+    safety: SafetyFlags = Field(default_factory=SafetyFlags)
+    retrieval: RetrievalDebug = Field(default_factory=RetrievalDebug)
+    timing_ms: TimingMs
+    generator: GeneratorInfo = Field(
+        default_factory=lambda: GeneratorInfo(name="none", priced_api=False, usage="not_called")
+    )
+
+
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     corpus: CorpusName = "all"
