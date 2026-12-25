@@ -127,7 +127,10 @@ def test_retrieve_claim_text_returns_acs_passage(monkeypatch):
     body = response.json()
     assert body["outcome"] == "retrieved"
     assert any(item["document_id"] == "northmere-acs-chest-pain" for item in body["citations"])
-    assert any("not a descendant of acute coronary" in item["quote"].lower() for item in body["citations"])
+    assert any(
+        "not a descendant of acute coronary" in item["quote"].lower()
+        for item in body["citations"]
+    )
 
 
 def test_retrieve_clinical_boundary_returns_no_citations(monkeypatch):
