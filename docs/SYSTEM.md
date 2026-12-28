@@ -491,7 +491,7 @@ Floors in `eval/floors.json` were chosen on `eval/dev.jsonl`: score `0.005`, ove
 
 Citations:
 
-```376:393:src/hip/service.py
+```377:394:src/hip/service.py
         retrieved_ids = {h.passage.passage_id for h in hits}
         if any(cid not in retrieved_ids for cid in cite_ids):
             raise ValueError("Writer cited a passage that was not retrieved")
@@ -505,7 +505,7 @@ Citations:
                 document_id=by_id[cid].document_id,
                 version=by_id[cid].version,
                 section=by_id[cid].section,
-                quote=by_id[cid].text[:280],
+                quote=select_citation_quote(by_id[cid].text, request.question),
             )
             for cid in cite_ids
             if cid in by_id
@@ -515,7 +515,7 @@ Citations:
 **Reading this snippet**
 
 - **Structure.** Tail of `RagService.ask`. The writer has already returned `answer` and `cite_ids`.
-- **Syntax.** `{... for h in hits}` builds a set. `any(...)` is true if one citation id is missing from that set. `text[:280]` keeps the first 280 characters of the passage as the quote.
+- **Syntax.** `{... for h in hits}` builds a set. `any(...)` is true if one citation id is missing from that set. `select_citation_quote` picks the sentence whose content tokens overlap the question most, then truncates at 280 characters. The selector reads only the question and the passage. It does not read held-out labels.
 - **Example.** The soap-and-water test asserts every citation `passage_id` is in `fused_ids` or `lexical_ids`.
 - **Invariant.** A citation must be a subset of retrieved ids. The hidden token must not survive into the answer. The extractive writer replaces it with `[redacted-injection-token]` before this check.
 
@@ -577,7 +577,7 @@ A second walk, `terminology_assisted_retrieve`, loads the synthetic ACS projecti
 
 ADR 0007 still records why text RAG was measured first. ADR 0009 records this claim walk. ADR 0010 records the optional Neo4j export. `ingest` calls `export_to_neo4j` only when `HIP_NEO4J_URI` and `HIP_NEO4J_PASSWORD` are both set. `ask` still reads the in-memory graph. Default `docker compose up` does not start Neo4j. `docker compose --profile graph up` starts it and still does not point the API at it unless those two variables are set.
 
-```186:194:src/hip/service.py
+```187:195:src/hip/service.py
             if include_graph and self.settings.enable_graph:
                 passages_by_id = {passage.passage_id: passage for passage in self.passages}
                 _, graph_paths = graph_assisted_retrieve(
@@ -757,7 +757,7 @@ def span(name: str, attributes: dict | None = None) -> Iterator:
 
 **Structure.** `evaluate/runner.py` orchestrates. `evaluate/metrics.py` computes precision, recall, MRR, nDCG, and a Wilson interval. `evaluate/resolve.py` maps labels. `scripts/run_eval.py` calls `run_evaluation` and `write_benchmark_markdown`.
 
-```176:187:src/hip/evaluate/runner.py
+```208:219:src/hip/evaluate/runner.py
 def run_evaluation(settings: Settings | None = None) -> dict:
     settings = settings or Settings()
     settings.embedder = "hash"
@@ -776,12 +776,12 @@ def run_evaluation(settings: Settings | None = None) -> dict:
 
 - **Structure.** `run_evaluation` is the entry `scripts/run_eval.py` uses. It forces hash embeddings and no rerank so the report does not depend on a model download.
 - **Syntax.** `settings = settings or Settings()` uses a new `Settings` when the caller passed `None`. Attribute assignment (`settings.embedder = "hash"`) changes that object before `create`.
-- **Example.** Last frozen floors in `eval/floors.json`: score `0.005`, overlap `0.05`, chosen on dev, with 11 correct answers, 1 over-refusal, 0 harmful answers, 4 correct refusals on the dev utility search.
+- **Example.** Last frozen floors in `eval/floors.json`: score `0.005`, overlap `0.05`, chosen on dev, with 12 correct answers, 0 over-refusals, 0 harmful answers, 4 correct refusals on the dev utility search.
 - **Invariant.** Floors are selected on dev only. Held-out is scored afterwards. The report’s own note says the held-out set is a teaching sample (10 questions), Wilson intervals are wide, and the rates are not a deployment effect estimate.
 
-Headline metrics on answered rows include precision@k, recall@k, MRR, and nDCG. Abstention counts sit beside them. A happy-path unit test is not a measured result ([LEARNING_PATH.md](LEARNING_PATH.md)).
+Headline metrics on answered rows include precision@k, recall@k, MRR, and nDCG. Abstention counts sit beside them. Citation scoring now also compares emitted quotes with the author-written held-out source spans. That is not an independent human citation audit. A happy-path unit test is not a measured result ([LEARNING_PATH.md](LEARNING_PATH.md)).
 
-**Trade-off.** Harm weight 2 prefers refusing over answering when the dev utility is close. That will over-refuse some answerable questions. The dev count shows one over-refusal under the chosen floors.
+**Trade-off.** Harm weight 2 prefers refusing over answering when the dev utility is close. That can over-refuse some answerable questions. The current dev count shows no over-refusal under the chosen floors.
 
 **Check yourself.** `python scripts/run_eval.py` rewrites `docs/benchmarks/baseline.md`, `eval/floors.json`, and `eval/ragas_ready.jsonl`. Read the sample-size sentence before quoting a rate.
 
