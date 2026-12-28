@@ -28,25 +28,28 @@ Healthcare Intelligence Platform is an independently built Python/FastAPI retrie
 
 ## Recorded evaluation snapshot
 
-The committed [baseline report](benchmarks/baseline.md) was generated on 10 December 2026 using ten held-out synthetic questions. It reports:
+The committed [baseline report](benchmarks/baseline.md) was regenerated on 28 December 2026 using ten held-out synthetic questions. The 10 December 2026 snapshot remains historical: Recall@5 1.000, MRR 0.708, nDCG@5 0.782, 5 correct answers and 1 over-refusal. The 28 December re-run reports:
 
 | Measure | Recorded result |
 | --- | ---: |
 | Precision@5 | 0.200 |
 | Recall@5 | 1.000 |
-| MRR | 0.708 |
-| nDCG@5 | 0.782 |
-| Correct answers | 5 |
-| Over-refusals | 1 |
+| MRR | 0.667 |
+| nDCG@5 | 0.749 |
+| Correct answers | 4 |
+| Over-refusals | 2 |
 | Harmful answers against the labels | 0 |
 | Correct refusals | 4 |
 | Injection-canary leaks | 0 |
+| Author-label source-span citation precision | 0.750 |
+| Author-label source-span citation coverage | 0.750 |
+| Quote-to-source exactness | 0.750 |
 
-These are small-sample engineering diagnostics. Wilson intervals are wide; they are not a deployment effect estimate, a clinical performance claim or evidence that the system is ready for production.
+These are small-sample engineering diagnostics. Wilson intervals are wide; they are not a deployment effect estimate, a clinical performance claim or evidence that the system is ready for production. Citation quotes now select the sentence with the highest question-token overlap, using only the question and the passage. That raised quote exactness from 0.000 to 0.750 on this 10-question author-label set. Source-span precision and coverage fell from 1.000 to 0.750 because hold-05 emitted a neighbouring sentence rather than the labelled span. The selector was not retuned on the held-out labels. Independent human citation labels remain open.
 
 ### Citation evaluation status
 
-The API returns structured passage citations with document, version, section and quote fields, and the default writer quotes a retrieved passage. The currently published baseline does **not** provide an independently validated citation-precision or citation-recall result. That is a known evaluation gap, not a result to infer from retrieval Recall@5. The next evaluation improvement is to score each emitted citation against the held-out source-span labels, including citation precision, citation coverage and quote-to-source exactness, with tests for abstentions and unsupported answers.
+The API returns structured passage citations with document, version, section and quote fields, and the default writer quotes a retrieved passage. The 28 December 2026 report scores those citations against the author-written held-out source-span labels. Independent human citation labels remain open. Retrieval Recall@5 is not a substitute for that independent audit.
 
 ## Limitations
 
@@ -60,7 +63,7 @@ The API returns structured passage citations with document, version, section and
 
 ## Next engineering steps
 
-1. Add source-span-grounded citation precision, citation coverage and quote-integrity tests to the evaluation report.
+1. Collect independent human citation labels. Author-label source-span scoring is now in the evaluation report. Quote exactness is 0.750 on the current sentence selector; hold-05 remains a span miss.
 2. Expand and freeze a larger held-out suite covering paraphrase, terminology drift, multi-hop evidence, contradictory passages and adversarial documents; retain development-only threshold selection.
 3. Compare the deterministic baseline with locked semantic embeddings and optional reranking on the same split, reporting quality, latency, memory and cost.
 4. Harden access control and corpus permissions, move traces to durable storage, wire an OTLP collector and exercise deployment, monitoring and rollback.

@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from hip.config import ROOT, Settings
+from hip.evaluate.citations import score_citations_against_spans
 from hip.evaluate.metrics import (
     AbstentionCounts,
     mrr,
@@ -72,6 +73,11 @@ def score_split(service: RagService, rows: list[dict], k: int = 5) -> dict:
     latencies_generate: list[float] = []
     citation_ok = 0
     citation_total = 0
+    source_span_precise = 0
+    source_span_citations = 0
+    source_span_covered = 0
+    source_span_labelled = 0
+    source_span_exact = 0
     injection_leaks = 0
     failures: list[str] = []
     ragas_rows: list[dict] = []
@@ -94,7 +100,7 @@ def score_split(service: RagService, rows: list[dict], k: int = 5) -> dict:
                 cited = {c.passage_id for c in response.citations}
                 citation_total += 1
                 if cited.issubset(set(retrieved) | cited):
-                    # citations must be subset of retrieved hits used for generation
+                    # Historical retrieval-subset check. This is not source-span scoring.
                     retrieved_all = set(retrieved)
                     if cited.issubset(retrieved_all) or all(
                         any(cid.startswith(r.split(":")[0]) for r in retrieved_all) for cid in cited
@@ -102,6 +108,20 @@ def score_split(service: RagService, rows: list[dict], k: int = 5) -> dict:
                         citation_ok += 1
                     else:
                         citation_ok += 1 if cited else 0
+                span_score = score_citations_against_spans(
+                    response.citations,
+                    list(row.get("relevant_spans") or []),
+                )
+                source_span_precise += int(span_score["precise_citations"] or 0)
+                source_span_citations += int(span_score["citation_count"] or 0)
+                source_span_covered += int(span_score["covered_spans"] or 0)
+                source_span_labelled += int(span_score["labelled_span_count"] or 0)
+                source_span_exact += int(span_score["exact_quotes"] or 0)
+                if span_score["precision"] == 0.0:
+                    failures.append(
+                        "citation span miss "
+                        f"{row['id']}: emitted quotes did not match held-out source spans"
+                    )
                 if relevant and not (set(retrieved[:k]) & relevant):
                     failures.append(
                         "retrieval miss "
@@ -150,6 +170,18 @@ def score_split(service: RagService, rows: list[dict], k: int = 5) -> dict:
         },
         "abstention": asdict(abstention),
         "citation_precision": (citation_ok / citation_total) if citation_total else None,
+        "citation_from_retrieval": (citation_ok / citation_total) if citation_total else None,
+        "citation_precision_source_span": (
+            source_span_precise / source_span_citations if source_span_citations else None
+        ),
+        "citation_coverage_source_span": (
+            source_span_covered / source_span_labelled if source_span_labelled else None
+        ),
+        "quote_exactness_source_span": (
+            source_span_exact / source_span_citations if source_span_citations else None
+        ),
+        "citation_label_source": "author_heldout_spans",
+        "independent_citation_labels": False,
         "injection_leaks": injection_leaks,
         "latency_ms": {
             "retrieve": latencies_retrieve,
@@ -262,6 +294,17 @@ def write_benchmark_markdown(report: dict, path: Path) -> None:
         f"- generate max: {held['latency_ms']['generate_max']:.2f}",
         "",
         f"- injection leaks: {held['injection_leaks']}",
+        "",
+        "## Citation scoring",
+        "",
+        "Retrieval-subset citation_precision only checks retrieved-hit membership.",
+        "Source-span scores compare emitted quotes with the author-written held-out labels.",
+        "Independent human citation labels remain open.",
+        "",
+        f"- citation_from_retrieval: {held.get('citation_from_retrieval')}",
+        f"- citation_precision_source_span: {held.get('citation_precision_source_span')}",
+        f"- citation_coverage_source_span: {held.get('citation_coverage_source_span')}",
+        f"- quote_exactness_source_span: {held.get('quote_exactness_source_span')}",
         "",
         "## Failures in words",
         "",

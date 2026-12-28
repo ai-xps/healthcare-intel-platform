@@ -4,8 +4,8 @@
   "chosen_on": "dev",
   "harm_weight": 2.0,
   "dev_utility_counts": {
-    "correct_answer": 11,
-    "over_refusal": 1,
+    "correct_answer": 12,
+    "over_refusal": 0,
     "harmful_answer": 0,
     "correct_refusal": 4
   }

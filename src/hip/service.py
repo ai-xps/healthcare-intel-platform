@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from hip.bayesian.adapter import evidence_from_retrieval
 from hip.bayesian.network import EvidenceSupportNetwork
 from hip.chunk.chunker import chunk_corpus
+from hip.cite import select_citation_quote
 from hip.config import Settings, get_settings
 from hip.fhir.document_reference import document_references_from_passages
 from hip.generate.extractive import ExtractiveWriter
@@ -247,7 +248,7 @@ class RagService:
                 document_id=hit.passage.document_id,
                 version=hit.passage.version,
                 section=hit.passage.section,
-                quote=hit.passage.text[:280],
+                quote=select_citation_quote(hit.passage.text, request.question),
             )
             for hit in hits
         ]
@@ -386,7 +387,7 @@ class RagService:
                 document_id=by_id[cid].document_id,
                 version=by_id[cid].version,
                 section=by_id[cid].section,
-                quote=by_id[cid].text[:280],
+                quote=select_citation_quote(by_id[cid].text, request.question),
             )
             for cid in cite_ids
             if cid in by_id
